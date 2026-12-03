@@ -2,7 +2,8 @@ import Foundation
 
 /// Biography of Anna Maria Hussey (née Reed), 1805–1853.
 /// Sources: Wikipedia; Hayes (Kent) History Society; Linda Hall Library, "Women's Work";
-/// Kent Maps Online; her own 1847 text (Internet Archive / Biodiversity Heritage Library).
+/// Kent Maps Online; her own 1847 text (Internet Archive / Biodiversity Heritage Library);
+/// Maroske & May (2017), "Naming names: the first women taxonomists in mycology", Studies in Mycology 89.
 enum HusseyContent {
     struct Chapter: Identifiable {
         let id = UUID()
@@ -24,8 +25,8 @@ enum HusseyContent {
 
     static var lede: String {
         Lang.pick(
-            "Mycologist, writer and illustrator. In 1847, as “Mrs. T. J. Hussey”, she published ninety hand-coloured plates of British fungi, drawn by herself and her sister Frances Reed, with text that is part science, part cookery and part wry commentary on Victorian life.",
-            "Mykologin, Schriftstellerin und Illustratorin. 1847 veröffentlichte sie als „Mrs. T. J. Hussey“ neunzig handkolorierte Tafeln britischer Pilze, gezeichnet von ihr und ihrer Schwester Frances Reed, mit einem Text, der zugleich Wissenschaft, Kochbuch und spöttischer Kommentar zum viktorianischen Leben ist.")
+            "Mycologist, writer and illustrator, and among the first women in Britain to write and illustrate a work on fungi. In 1847, as “Mrs. T. J. Hussey”, she published ninety hand-coloured plates of British fungi, drawn by herself and her sister Frances Reed, with text that is part science, part cookery and part wry commentary on Victorian life.",
+            "Mykologin, Schriftstellerin und Illustratorin, und eine der ersten Frauen in Britannien, die ein Werk über Pilze schrieb und bebilderte. 1847 veröffentlichte sie als „Mrs. T. J. Hussey“ neunzig handkolorierte Tafeln britischer Pilze, gezeichnet von ihr und ihrer Schwester Frances Reed, mit einem Text, der zugleich Wissenschaft, Kochbuch und spöttischer Kommentar zum viktorianischen Leben ist.")
     }
 
     static var noPortrait: String {
@@ -52,8 +53,8 @@ enum HusseyContent {
                 plate: 72),
         Chapter(year: "1840s",
                 titleEN: "Letters to Berkeley", titleDE: "Briefe an Berkeley",
-                textEN: "She corresponded candidly with the Rev. Miles Joseph Berkeley, the leading British mycologist, who helped with identifications while she supplied him with finds. Berkeley named the genus Husseia after “my friend, Mrs Hussey, whose talents well deserve such a distinction”, and honoured her maiden name in Agaricus reedii. The specimens they exchanged are now at Kew.",
-                textDE: "Sie korrespondierte offen mit Pfarrer Miles Joseph Berkeley, dem führenden britischen Mykologen, der ihr beim Bestimmen half, während sie ihn mit Funden versorgte. Berkeley benannte die Gattung Husseia nach „meiner Freundin Mrs Hussey, deren Talente eine solche Auszeichnung wohl verdienen“ und ehrte ihren Mädchennamen mit Agaricus reedii. Die ausgetauschten Belege liegen heute in Kew.",
+                textEN: "She corresponded candidly with the Rev. Miles Joseph Berkeley, the leading British mycologist, who helped with identifications while she supplied him with finds. Berkeley named the genus Husseia after “my friend, Mrs Hussey, whose talents well deserve such a distinction”, and named Agaricus reedii after her sister Frances. The specimens they exchanged are now at Kew.",
+                textDE: "Sie korrespondierte offen mit Pfarrer Miles Joseph Berkeley, dem führenden britischen Mykologen, der ihr beim Bestimmen half, während sie ihn mit Funden versorgte. Berkeley benannte die Gattung Husseia nach „meiner Freundin Mrs Hussey, deren Talente eine solche Auszeichnung wohl verdienen“ und benannte Agaricus reedii nach ihrer Schwester Frances. Die ausgetauschten Belege liegen heute in Kew.",
                 plate: 36),
         Chapter(year: "1847",
                 titleEN: "Two sisters, two hands", titleDE: "Zwei Schwestern, zwei Hände",
@@ -65,6 +66,11 @@ enum HusseyContent {
                 textEN: "She raised the money by subscription; Charles Darwin, the Astronomer Royal George Airy and the Bishop of Norwich were among the subscribers. Reeve Brothers published the first series of ninety hand-coloured lithographs. Its pages mix exact description with recipes, anecdotes and a firm conviction that hunting fungi in the open air was a fit pursuit for mothers and daughters. It earned less than she had hoped.",
                 textDE: "Das Geld brachte sie über Subskriptionen auf; zu den Subskribenten gehörten Charles Darwin, der königliche Astronom George Airy und der Bischof von Norwich. Reeve Brothers veröffentlichte die erste Folge mit neunzig handkolorierten Lithografien. Die Seiten verbinden genaue Beschreibung mit Rezepten, Anekdoten und der festen Überzeugung, dass Pilzsuche im Freien eine angemessene Beschäftigung für Mütter und Töchter sei. Das Werk brachte weniger ein, als sie gehofft hatte.",
                 plate: 1),
+        Chapter(year: "1847",
+                titleEN: "Ladies among the toadstools", titleDE: "Damen unter den Schwämmen",
+                textEN: "In an age when a lady's brush was expected to keep to roses and sweet peas, the sisters turned theirs upon toadstools, upon rot and the dirt of the woodland floor. They stand among the first women in Britain to study fungi in earnest and to draw them for a work of science. Before 1850 only two women anywhere, Catharina Dörrien and Marie-Anne Libert, had given a fungus its name; Mrs Hussey, by the reckoning of the historians Sara Maroske and Tom May, came very near to being the third.",
+                textDE: "In einer Zeit, da man vom Pinsel einer Dame Rosen und Wicken erwartete, wandten die Schwestern den ihren den Schwämmen zu, der Fäulnis und dem Erdreich des Waldbodens. Sie zählen zu den ersten Frauen in Britannien, die Pilze ernsthaft erforschten und für ein Werk der Wissenschaft zeichneten. Vor 1850 hatten weltweit erst zwei Frauen, Catharina Dörrien und Marie-Anne Libert, einem Pilz seinen Namen gegeben; Mrs Hussey, so rechnen die Historiker Sara Maroske und Tom May, wäre um ein Haar die dritte gewesen.",
+                plate: 3),
         Chapter(year: "1848",
                 titleEN: "A pen that paid", titleDE: "Eine Feder, die sich bezahlt machte",
                 textEN: "She wrote for The Surplice, a paper edited by her husband, and anonymously published “Matrimony” in Fraser's Magazine in 1848–49, a story that satirised the realities of Victorian marriage. Writing, she told Berkeley, “pays well – much better than Mycology”.",
@@ -111,7 +117,6 @@ enum HusseyContent {
 
     static let honours: [Honour] = [
         Honour(name: "Husseia", textEN: "Genus named by Berkeley for Anna Maria Hussey.", textDE: "Von Berkeley nach Anna Maria Hussey benannte Gattung."),
-        Honour(name: "Agaricus reedii", textEN: "Named by Berkeley for her, using her maiden name.", textDE: "Von Berkeley nach ihr benannt, unter ihrem Mädchennamen."),
-        Honour(name: "Cortinarius reediae", textEN: "Named by Berkeley for Frances Reed.", textDE: "Von Berkeley nach Frances Reed benannt.")
+        Honour(name: "Agaricus reedii", textEN: "Named by Berkeley for Frances Reed (Second Series, plate XLV); later Cortinarius reediae.", textDE: "Von Berkeley nach Frances Reed benannt (zweite Serie, Tafel XLV); später Cortinarius reediae.")
     ]
 }
