@@ -1,0 +1,313 @@
+import SwiftUI
+import UIKit
+
+/// The book: every plate in order, turned with a real page curl.
+struct FolioView: View {
+    @Environment(PlateStore.self) private var store
+    @Environment(TiltMotion.self) private var motion
+    @State private var showContents = false
+    @State private var sheet: SheetSelection?
+
+    private var plates: [Plate] { store.plates(in: store.folioVolume) }
+
+    var body: some View {
+        @Bindable var store = store
+        ZStack(alignment: .top) {
+            Theme.paperDeep.ignoresSafeArea()
+
+            PageCurlView(plates: plates, index: $store.folioPage, motion: motion) { plate in
+                sheet = SheetSelection(plates: plates, index: plates.firstIndex(of: plate) ?? 0)
+            }
+            // A fresh book when the series changes.
+            .id(store.folioVolume)
+            .ignoresSafeArea(edges: .bottom)
+
+            GlassEffectContainer {
+                HStack(spacing: 12) {
+                    Button { showContents = true } label: {
+                        Image(systemName: "list.bullet")
+                            .frame(width: 22, height: 22)
+                    }
+                    .buttonStyle(.glass)
+                    .accessibilityLabel(Text("Contents"))
+
+                    Spacer()
+
+                    Menu {
+                        Picker(selection: $store.folioVolume) {
+                            Text("First Series · 1847 · 90 plates").tag(1)
+                            Text("Second Series · 1855 · 50 plates").tag(2)
+                        } label: { EmptyView() }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text(verbatim: store.folioVolume == 2 ? "II" : "I")
+                                .foregroundStyle(Theme.carmine)
+                            Text(verbatim: "\(store.folioPage + 1) / \(plates.count)")
+                                .contentTransition(.numericText())
+                            Image(systemName: "chevron.up.chevron.down")
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(Theme.inkSoft)
+                        }
+                        .font(Theme.display(15).monospacedDigit())
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .glassEffect(.regular.interactive(), in: .capsule)
+                    }
+                    .accessibilityLabel(Text("Choose series"))
+
+                    Spacer()
+
+                    Button {
+                        sheet = SheetSelection(plates: plates, index: store.folioPage)
+                    } label: {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .frame(width: 22, height: 22)
+                    }
+                    .buttonStyle(.glass)
+                    .accessibilityLabel(Text("Enlarge sheet"))
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+            }
+        }
+        .sensoryFeedback(.selection, trigger: store.folioPage)
+        .onAppear {
+            motion.start()
+            if let volume = ScreenshotHooks.volume { store.folioVolume = volume }
+            if let page = ScreenshotHooks.page { store.folioPage = page - 1 }
+            if ScreenshotHooks.contents { showContents = true }
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-screenCurl") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                    for scene in UIApplication.shared.connectedScenes {
+                        (scene as? UIWindowScene)?.windows.forEach { $0.layer.speed = 0.08 }
+                    }
+                    store.folioPage += 1
+                }
+            }
+            #endif
+            if let n = ScreenshotHooks.sheetPlate, store.selectedTab == .folio {
+                sheet = SheetSelection(plates: plates, index: n - 1)
+            }
+        }
+        .onDisappear { motion.stop() }
+        .sheet(isPresented: $showContents) {
+            ContentsView { i in
+                showContents = false
+                withAnimation { store.folioPage = i }
+            }
+            .presentationDetents([.medium, .large])
+        }
+        .fullScreenCover(item: $sheet) { selection in
+            PlateSheetView(plates: selection.plates, index: selection.index)
+        }
+    }
+}
+
+struct SheetSelection: Identifiable {
+    let id = UUID()
+    let plates: [Plate]
+    let index: Int
+}
+
+/// One page of the folio.
+struct FolioPage: View {
+    let plate: Plate
+    let motion: TiltMotion
+    let onOpen: (Plate) -> Void
+
+    var body: some View {
+        let tilt = motion.tilt
+        GeometryReader { geo in
+            ZStack {
+                PaperBackground()
+                VStack(spacing: 14) {
+                    Lettering(text: plate.plateTitle, size: 12)
+                        .padding(.top, geo.safeAreaInsets.top + 56)
+
+                    PlateImageView(plate: plate, variant: .full, maxPixel: 1400)
+                        .aspectRatio(plate.aspect, contentMode: .fit)
+                        .overlay(LampLight(tilt: tilt))
+                        .overlay(Rectangle().strokeBorder(Theme.ink.opacity(0.08), lineWidth: 1))
+                        .shadow(color: .black.opacity(0.22), radius: 12, x: tilt.width * -6, y: 8 + tilt.height * 4)
+                        .offset(x: tilt.width * 3, y: tilt.height * 3)
+                        .frame(maxWidth: geo.size.width - 40, maxHeight: geo.size.height * 0.62)
+                        .contentShape(Rectangle())
+                        .onTapGesture { onOpen(plate) }
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityHint(Text("Opens the enlarged sheet"))
+
+                    VStack(spacing: 6) {
+                        Text(plate.latin)
+                            .font(Theme.latin(24))
+                            .foregroundStyle(Theme.ink)
+                            .multilineTextAlignment(.center)
+                        Text(plate.commonName)
+                            .font(Theme.display(16))
+                            .foregroundStyle(Theme.inkSoft)
+                            .multilineTextAlignment(.center)
+                        if plate.artistKind != .unsigned {
+                            Text(plate.artistKind.signature)
+                                .font(Theme.latin(12))
+                                .foregroundStyle(Theme.inkSoft.opacity(0.8))
+                                .padding(.top, 2)
+                        }
+                    }
+                    .padding(.horizontal, 24)
+
+                    Spacer(minLength: geo.safeAreaInsets.bottom + 70)
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+}
+
+/// UIPageViewController with the page-curl transition, hosting SwiftUI pages.
+/// Double-sided, so the reverse of a turning leaf is aged paper, not a glossy sheet.
+struct PageCurlView: UIViewControllerRepresentable {
+    let plates: [Plate]
+    @Binding var index: Int
+    let motion: TiltMotion
+    let onOpen: (Plate) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIViewController(context: Context) -> UIPageViewController {
+        let pvc = UIPageViewController(transitionStyle: .pageCurl,
+                                       navigationOrientation: .horizontal,
+                                       options: [.spineLocation: UIPageViewController.SpineLocation.min.rawValue])
+        pvc.dataSource = context.coordinator
+        pvc.delegate = context.coordinator
+        pvc.isDoubleSided = true
+        pvc.view.backgroundColor = UIColor(Theme.paperDeep)
+        if let first = context.coordinator.controller(at: index) {
+            pvc.setViewControllers([first], direction: .forward, animated: false)
+        }
+        return pvc
+    }
+
+    func updateUIViewController(_ pvc: UIPageViewController, context: Context) {
+        context.coordinator.parent = self
+        guard let current = pvc.viewControllers?.first as? PageHost, current.pageIndex != index,
+              let target = context.coordinator.controller(at: index) else { return }
+        let direction: UIPageViewController.NavigationDirection = index > current.pageIndex ? .forward : .reverse
+        pvc.setViewControllers([target, context.coordinator.back(of: min(index, current.pageIndex))], direction: direction, animated: true)
+    }
+
+    final class PageHost: UIHostingController<FolioPage> {
+        var pageIndex = 0
+    }
+
+    /// The verso of a leaf: plain laid paper, a touch darker than the recto.
+    final class BackHost: UIHostingController<LeafVerso> {
+        var pageIndex = 0
+    }
+
+    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
+        var parent: PageCurlView
+        init(_ parent: PageCurlView) { self.parent = parent }
+
+        func controller(at i: Int) -> PageHost? {
+            guard parent.plates.indices.contains(i) else { return nil }
+            let page = FolioPage(plate: parent.plates[i], motion: parent.motion) { [weak self] plate in
+                self?.parent.onOpen(plate)
+            }
+            let host = PageHost(rootView: page)
+            host.pageIndex = i
+            host.view.backgroundColor = UIColor(Theme.paper)
+            return host
+        }
+
+        func back(of i: Int) -> BackHost {
+            let host = BackHost(rootView: LeafVerso())
+            host.pageIndex = i
+            host.view.backgroundColor = UIColor(Theme.paper)
+            return host
+        }
+
+        // Double-sided order: front(i) -> back(i) -> front(i+1) -> back(i+1) ...
+        func pageViewController(_ pvc: UIPageViewController, viewControllerBefore vc: UIViewController) -> UIViewController? {
+            if let host = vc as? PageHost {
+                return host.pageIndex > 0 ? back(of: host.pageIndex - 1) : nil
+            }
+            if let host = vc as? BackHost { return controller(at: host.pageIndex) }
+            return nil
+        }
+
+        func pageViewController(_ pvc: UIPageViewController, viewControllerAfter vc: UIViewController) -> UIViewController? {
+            if let host = vc as? PageHost {
+                return host.pageIndex < parent.plates.count - 1 ? back(of: host.pageIndex) : nil
+            }
+            if let host = vc as? BackHost { return controller(at: host.pageIndex + 1) }
+            return nil
+        }
+
+        func pageViewController(_ pvc: UIPageViewController, didFinishAnimating finished: Bool,
+                                previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
+            guard completed, let host = pvc.viewControllers?.first as? PageHost else { return }
+            parent.index = host.pageIndex
+        }
+    }
+}
+
+/// Reverse side of a folio leaf: matte, aged paper with a soft fold shadow at the spine.
+struct LeafVerso: View {
+    var body: some View {
+        ZStack {
+            PaperBackground(strength: 1.15)
+            LinearGradient(colors: [Theme.paperDeep.opacity(0.35), .clear, .clear],
+                           startPoint: .trailing, endPoint: .leading)
+                .blendMode(.multiply)
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+    }
+}
+
+/// Table of contents in the manner of the index at the back of the volume.
+/// The series picker switches the folio between the First and the Second Series.
+struct ContentsView: View {
+    @Environment(PlateStore.self) private var store
+    let onSelect: (Int) -> Void
+
+    var body: some View {
+        @Bindable var store = store
+        let plates = store.plates(in: store.folioVolume)
+        NavigationStack {
+            List {
+                Section {
+                    Picker("Series", selection: $store.folioVolume) {
+                        Text("First Series · 1847").tag(1)
+                        Text("Second Series · 1855").tag(2)
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                }
+                ForEach(Array(plates.enumerated()), id: \.element.id) { i, plate in
+                Button { onSelect(i) } label: {
+                    HStack(spacing: 14) {
+                        PlateImageView(plate: plate, variant: .thumb, maxPixel: 160, contentMode: .fill)
+                            .frame(width: 44, height: 44)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(plate.latin).font(Theme.latin(16)).foregroundStyle(Theme.ink)
+                            Text(plate.commonName).font(Theme.display(13)).foregroundStyle(Theme.inkSoft)
+                        }
+                        Spacer()
+                        Text(plate.roman)
+                            .font(Theme.display(13).monospacedDigit())
+                            .foregroundStyle(Theme.inkSoft)
+                    }
+                }
+                .listRowBackground(Theme.paper)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.paper)
+            .navigationTitle(Text("Contents"))
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}

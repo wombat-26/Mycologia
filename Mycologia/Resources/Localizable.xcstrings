@@ -1,0 +1,706 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld plates": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plate"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld plates"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tafel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tafeln"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "* No established common name; rendered from Hussey's name or the Latin.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "* Kein etablierter Trivialname; nach Husseys Namen oder dem Lateinischen übertragen."
+          }
+        }
+      }
+    },
+    "A book from 1847": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Buch von 1847"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über"
+          }
+        }
+      }
+    },
+    "About this app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über diese App"
+          }
+        }
+      }
+    },
+    "About this plate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu dieser Tafel"
+          }
+        }
+      }
+    },
+    "Add to field journal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ins Feldbuch aufnehmen"
+          }
+        }
+      }
+    },
+    "All groups": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Gruppen"
+          }
+        }
+      }
+    },
+    "Anna Maria Hussey, 1847": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna Maria Hussey, 1847"
+          }
+        }
+      }
+    },
+    "Both sisters": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beide Schwestern"
+          }
+        }
+      }
+    },
+    "British Mycology": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "British Mycology"
+          }
+        }
+      }
+    },
+    "Choose series": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie wählen"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      }
+    },
+    "Containing figures and descriptions of the funguses of interest and novelty indigenous to Britain": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Abbildungen und Beschreibungen der bemerkenswerten und neuen Pilze, die in Britannien heimisch sind"
+          }
+        }
+      }
+    },
+    "Contents": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhalt"
+          }
+        }
+      }
+    },
+    "Drawn by": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gezeichnet von"
+          }
+        }
+      }
+    },
+    "Enlarge sheet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tafel vergrößern"
+          }
+        }
+      }
+    },
+    "Every enlarged sheet shows the name lettered on the plate, the Latin name used today, and the English and German common names. An asterisk marks names rendered from Hussey's where no established common name exists.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede vergrößerte Tafel zeigt den auf der Tafel gedruckten Namen, den heute gültigen lateinischen Namen sowie den englischen und den deutschen Namen. Ein Sternchen kennzeichnet Namen, die mangels etablierter Bezeichnung nach Husseys Namen übertragen wurden."
+          }
+        }
+      }
+    },
+    "Field journal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feldbuch"
+          }
+        }
+      }
+    },
+    "First Series · 1847": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste Serie · 1847"
+          }
+        }
+      }
+    },
+    "First Series · 1847 · 90 plates": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste Serie · 1847 · 90 Tafeln"
+          }
+        }
+      }
+    },
+    "Folio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folio"
+          }
+        }
+      }
+    },
+    "Group": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe"
+          }
+        }
+      }
+    },
+    "Hand lens": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handlupe"
+          }
+        }
+      }
+    },
+    "Herbarium": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herbarium"
+          }
+        }
+      }
+    },
+    "Hussey's name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Husseys Name"
+          }
+        }
+      }
+    },
+    "Illustrations of": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Illustrations of"
+          }
+        }
+      }
+    },
+    "Illustrations of British Mycology, First Series (1847), plate %@. Scan: %@. Public domain.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Illustrations of British Mycology, erste Serie (1847), Tafel %@. Scan: %@. Gemeinfrei."
+          }
+        }
+      }
+    },
+    "Illustrations of British Mycology, Second Series (1855), plate %@. %@. Public domain.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Illustrations of British Mycology, zweite Serie (1855), Tafel %@. %@. Gemeinfrei."
+          }
+        }
+      }
+    },
+    "In her own words": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ihren eigenen Worten"
+          }
+        }
+      }
+    },
+    "Latin, English or German name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latein, Englisch, Deutsch"
+          }
+        }
+      }
+    },
+    "Less": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weniger"
+          }
+        }
+      }
+    },
+    "Life": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leben"
+          }
+        }
+      }
+    },
+    "Mrs Hussey": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mrs Hussey"
+          }
+        }
+      }
+    },
+    "Mycologia presents the ninety hand-coloured plates of the first series of Illustrations of British Mycology (1847) by Anna Maria Hussey and her sister Frances Reed, and, as a separate volume, the fifty plates of the second series, published in 1855 after her death.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mycologia zeigt die neunzig handkolorierten Tafeln der ersten Serie der Illustrations of British Mycology (1847) von Anna Maria Hussey und ihrer Schwester Frances Reed und, als eigenen Band, die fünfzig Tafeln der zweiten Serie, die 1855 nach ihrem Tod erschien."
+          }
+        }
+      }
+    },
+    "Mycologia presents the ninety hand-coloured plates of the first series of Illustrations of British Mycology (1847) by Anna Maria Hussey and her sister Frances Reed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mycologia zeigt die neunzig handkolorierten Tafeln der ersten Folge von Illustrations of British Mycology (1847) von Anna Maria Hussey und ihrer Schwester Frances Reed."
+          }
+        }
+      }
+    },
+    "Named in their honour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihnen zu Ehren benannt"
+          }
+        }
+      }
+    },
+    "Next plate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächste Tafel"
+          }
+        }
+      }
+    },
+    "No specimens": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Belege"
+          }
+        }
+      }
+    },
+    "Not a field guide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Pilzführer"
+          }
+        }
+      }
+    },
+    "Not a field guide. Never eat a wild mushroom on the strength of a picture or of this app. Nineteenth-century advice on edibility is often wrong.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Bestimmungsbuch. Essen Sie niemals einen Wildpilz aufgrund eines Bildes oder dieser App. Angaben des 19. Jahrhunderts zur Essbarkeit sind oft falsch."
+          }
+        }
+      }
+    },
+    "Open the folio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folio aufschlagen"
+          }
+        }
+      }
+    },
+    "Opens the enlarged sheet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die vergrößerte Tafel"
+          }
+        }
+      }
+    },
+    "Opens the source in the browser": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Quelle im Browser"
+          }
+        }
+      }
+    },
+    "Plate %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tafel %@"
+          }
+        }
+      }
+    },
+    "Poisonous": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giftig"
+          }
+        }
+      }
+    },
+    "Portraits in their own hand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porträts von eigener Hand"
+          }
+        }
+      }
+    },
+    "Previous plate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorherige Tafel"
+          }
+        }
+      }
+    },
+    "Put the lens away": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lupe weglegen"
+          }
+        }
+      }
+    },
+    "Remove from field journal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem Feldbuch entfernen"
+          }
+        }
+      }
+    },
+    "Rendered from Hussey's name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Husseys Namen übertragen"
+          }
+        }
+      }
+    },
+    "Second Series · 1855": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweite Serie · 1855"
+          }
+        }
+      }
+    },
+    "Second Series · 1855 · 50 plates": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweite Serie · 1855 · 50 Tafeln"
+          }
+        }
+      }
+    },
+    "Second Series · Plate %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweite Serie · Tafel %@"
+          }
+        }
+      }
+    },
+    "Series": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        }
+      }
+    },
+    "Show in herbarium": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Herbarium zeigen"
+          }
+        }
+      }
+    },
+    "Signature": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signatur"
+          }
+        }
+      }
+    },
+    "Source": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle"
+          }
+        }
+      }
+    },
+    "Sources": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen"
+          }
+        }
+      }
+    },
+    "The plates and texts date from 1847 to 1855. Some fungi then thought edible are now known to be poisonous, and many names have changed. This app is not a field guide: never identify or eat a mushroom on the strength of it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tafeln und Texte stammen aus den Jahren 1847 bis 1855. Manche Pilze, die damals als essbar galten, sind heute als giftig bekannt, und viele Namen haben sich geändert. Die App ist kein Pilzführer: Bestimmen oder essen Sie keinen Pilz auf ihrer Grundlage."
+          }
+        }
+      }
+    },
+    "The plates are in the public domain. The scans come from Artvee; where the lettering at the foot of a plate is cut off, the name is taken from Hussey's own text.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tafeln sind gemeinfrei. Die Scans stammen von Artvee; wo die Beschriftung am Fuß einer Tafel abgeschnitten ist, stammt der Name aus Husseys eigenem Text."
+          }
+        }
+      }
+    },
+    "The plates are in the public domain. The scans of the first series come from Artvee; where the lettering at the foot of a plate is cut off, the name is taken from Hussey's own text. The second series comes from the Biodiversity Heritage Library; every plate links to its page there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tafeln sind gemeinfrei. Die Scans der ersten Serie stammen von Artvee; wo die Beschriftung am Fuß einer Tafel abgeschnitten ist, stammt der Name aus Husseys eigenem Text. Die zweite Serie stammt aus der Biodiversity Heritage Library; jede Tafel verlinkt auf ihre Seite dort."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute"
+          }
+        }
+      }
+    },
+    "Try another name or remove a filter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versuchen Sie einen anderen Namen oder entfernen Sie einen Filter."
+          }
+        }
+      }
+    },
+    "Understood": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstanden"
+          }
+        }
+      }
+    },
+    "née Reed · 1805–1853": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geb. Reed · 1805–1853"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

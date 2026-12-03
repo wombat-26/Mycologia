@@ -1,0 +1,61 @@
+{
+  "color-space-for-untagged-svg-colors": "display-p3",
+  "fill": {
+    "linear-gradient": [
+      "display-p3:0.95686,0.92549,0.83922,1.00000",
+      "display-p3:0.86275,0.78824,0.63529,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0.0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 0.9
+      }
+    }
+  },
+  "groups": [
+    {
+      "name": "Pilz",
+      "layers": [
+        {
+          "image-name": "agarics.png",
+          "name": "webcap",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.1
+      },
+      "specular": true
+    },
+    {
+      "name": "Sporen",
+      "layers": [
+        {
+          "image-name": "spores.png",
+          "name": "spores",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}
