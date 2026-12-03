@@ -251,6 +251,7 @@ enum Sources {
         "Hayes (Kent) History Society, \"Hussey, Anna Maria née Reed\".",
         "Linda Hall Library, \"Women's Work: Anna Maria Hussey\".",
         "Kent Maps Online, \"Anna Maria Hussey\".",
+        "Maroske, S. & May, T. W. (2017). Naming names: the first women taxonomists in mycology. Studies in Mycology 89: 63–84.",
         "Current names: Catalogue of Life, NBN Atlas, Rote Liste der Großpilze Deutschlands."
     ]
 }
