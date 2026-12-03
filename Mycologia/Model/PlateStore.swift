@@ -42,8 +42,9 @@ final class PlateStore {
         UserDefaults.standard.set(Array(favorites).sorted(), forKey: PlateStore.favoritesKey)
     }
 
+    /// Plates signed by `artist` in both series together.
     func count(by artist: Artist) -> Int {
-        plates.filter { $0.artistKind.includes(artist) }.count
+        (plates + plates2).filter { $0.artistKind.includes(artist) }.count
     }
 
     private static func loadPlates(_ name: String) -> [Plate] {

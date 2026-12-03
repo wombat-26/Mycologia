@@ -263,7 +263,9 @@ struct ArtistGalleryView: View {
     @State private var sheet: SheetSelection?
     @State private var handsWidth: CGFloat = 360
 
-    private var plates: [Plate] { store.plates.filter { $0.artistKind.includes(artist) } }
+    private func plates(in volume: Int) -> [Plate] {
+        store.plates(in: volume).filter { $0.artistKind.includes(artist) }
+    }
     private let columns = [GridItem(.adaptive(minimum: 158, maximum: 240), spacing: 14)]
 
     var body: some View {
@@ -276,14 +278,29 @@ struct ArtistGalleryView: View {
                                  "Mit F.R. del. signierte Tafeln: gezeichnet von ihrer jüngeren Schwester Frances Reed (1810–1872)."))
                     .font(Theme.display(15).italic())
                     .foregroundStyle(Theme.inkSoft)
-                LazyVGrid(columns: columns, spacing: 18) {
-                    ForEach(plates) { plate in
-                        Button {
-                            sheet = SheetSelection(plates: plates, index: plates.firstIndex(of: plate) ?? 0)
-                        } label: {
-                            SpecimenCard(plate: plate, favorite: store.isFavorite(plate))
+                ForEach([1, 2], id: \.self) { volume in
+                    let plates = plates(in: volume)
+                    if !plates.isEmpty {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(volume == 2 ? "Second Series · 1855" : "First Series · 1847")
+                                .font(Theme.display(20))
+                                .foregroundStyle(Theme.ink)
+                            Spacer()
+                            Text("\(plates.count) plates")
+                                .font(Theme.display(13))
+                                .foregroundStyle(Theme.carmine)
                         }
-                        .buttonStyle(.plain)
+                        .padding(.top, 8)
+                        LazyVGrid(columns: columns, spacing: 18) {
+                            ForEach(plates) { plate in
+                                Button {
+                                    sheet = SheetSelection(plates: plates, index: plates.firstIndex(of: plate) ?? 0)
+                                } label: {
+                                    SpecimenCard(plate: plate, favorite: store.isFavorite(plate))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
                     }
                 }
             }
