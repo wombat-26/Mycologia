@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// The enlarged sheet: the full plate with pinch-zoom or a brass hand lens, and its herbarium label.
+/// The enlarged sheet: the full plate with pinch-zoom, and its herbarium label.
 struct PlateSheetView: View {
     let plates: [Plate]
     @State var index: Int
 
     @Environment(\.dismiss) private var dismiss
     @Environment(PlateStore.self) private var store
-    @State private var lensOn = ScreenshotHooks.lens
     @State private var labelExpanded = ScreenshotHooks.expandLabel
     @State private var chromeHidden = false
     @State private var sheetHeight: CGFloat = 800
@@ -25,7 +24,7 @@ struct PlateSheetView: View {
 
             // The plate takes whatever space the label leaves, so an expanded label
             // pushes it up and shrinks it instead of covering it.
-            ZoomableSheet(plate: plate, lensOn: lensOn, onSwipe: { step($0) }) {
+            ZoomableSheet(plate: plate, onSwipe: { step($0) }) {
                 if labelExpanded {
                     collapseLabel()
                 } else {
@@ -44,7 +43,7 @@ struct PlateSheetView: View {
                 .zIndex(1)
         }
         .background {
-            PaperBackground()
+            PaperBackground(seed: plate.key)
                 .ignoresSafeArea()
                 .onTapGesture { if labelExpanded { collapseLabel() } }
         }
@@ -61,7 +60,6 @@ struct PlateSheetView: View {
         }
         .statusBarHidden(chromeHidden)
         .sensoryFeedback(.selection, trigger: index)
-        .sensoryFeedback(.impact(weight: .light), trigger: lensOn)
     }
 
     private var topBar: some View {
@@ -91,14 +89,7 @@ struct PlateSheetView: View {
 
                 Spacer()
 
-                Button { lensOn.toggle() } label: {
-                    Image(systemName: lensOn ? "magnifyingglass.circle.fill" : "magnifyingglass")
-                        .frame(width: 22, height: 22)
-                }
-                .buttonStyle(.glass)
-                .accessibilityLabel(Text(lensOn ? "Put the lens away" : "Hand lens"))
-
-                Button { store.toggleFavorite(plate) } label: {
+                Button { withAnimation(.spring(duration: 0.3)) { store.toggleFavorite(plate) } } label: {
                     Image(systemName: store.isFavorite(plate) ? "bookmark.fill" : "bookmark")
                         .frame(width: 22, height: 22)
                 }
@@ -126,7 +117,12 @@ struct PlateSheetView: View {
     private var label: some View {
         let look = AgedLook(seed: plate.key)
         return VStack(alignment: .leading, spacing: 12) {
-            SpecimenLabel(plate: plate, compact: !labelExpanded)
+            // The whole name block opens and closes the card, not only the small button.
+            SpecimenLabel(plate: plate, compact: !labelExpanded, favorite: store.isFavorite(plate))
+                .contentShape(Rectangle())
+                .onTapGesture { toggleLabel() }
+                // VoiceOver reads the names one by one; the button below opens and closes the card.
+                .accessibilityElement(children: .contain)
 
             if labelExpanded {
                 ScrollView {
@@ -200,19 +196,17 @@ struct PlateSheetView: View {
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
 
-            Button {
-                withAnimation(.spring(duration: 0.35)) { labelExpanded.toggle() }
-            } label: {
-                HStack {
-                    Spacer()
-                    Label(labelExpanded ? "Less" : "About this plate",
-                          systemImage: labelExpanded ? "chevron.down" : "chevron.up")
-                        .font(Theme.display(13))
-                        .foregroundStyle(Theme.inkSoft)
-                    Spacer()
-                }
+            Button(action: toggleLabel) {
+                Label(labelExpanded ? "Less" : "About this plate",
+                      systemImage: labelExpanded ? "chevron.down" : "chevron.up")
+                    .font(Theme.display(13))
+                    .foregroundStyle(Theme.inkSoft)
+                    // Full width and at least 44 pt tall, so a tap beside the words still counts.
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("labelToggle")
         }
         .padding(look.contentInsets())
         .background { AgedCardBackground(look: look) }
@@ -261,6 +255,10 @@ struct PlateSheetView: View {
         }
     }
 
+    private func toggleLabel() {
+        withAnimation(.spring(duration: 0.35)) { labelExpanded.toggle() }
+    }
+
     private func collapseLabel() {
         withAnimation(.spring(duration: 0.35)) { labelExpanded = false }
     }
@@ -272,10 +270,9 @@ struct PlateSheetView: View {
     }
 }
 
-/// Pinch to zoom, drag to pan, double-tap to toggle. With the lens on, dragging moves a hand lens instead.
+/// Pinch to zoom, drag to pan, double-tap to toggle.
 struct ZoomableSheet: View {
     let plate: Plate
-    let lensOn: Bool
     let onSwipe: (Int) -> Void
     let onSingleTap: () -> Void
 
@@ -283,11 +280,8 @@ struct ZoomableSheet: View {
     @State private var baseScale: CGFloat = 1
     @State private var offset: CGSize = .zero
     @State private var baseOffset: CGSize = .zero
-    @State private var lensCenter: CGPoint = .zero
-    @State private var lensPlaced = false
 
     private let maxScale: CGFloat = 5
-    private let lensRadius: CGFloat = 92
 
     var body: some View {
         GeometryReader { geo in
@@ -297,34 +291,13 @@ struct ZoomableSheet: View {
                     .scaleEffect(scale)
                     .offset(offset)
                     .frame(width: geo.size.width, height: geo.size.height)
-                if lensOn && lensPlaced {
-                    HandLens(center: lensCenter, radius: lensRadius, zoom: 2.6, containerSize: geo.size) {
-                        sheetImage(fitted: fitted)
-                            .frame(width: geo.size.width, height: geo.size.height)
-                    }
-                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
-                }
             }
                 .contentShape(Rectangle())
-                .gesture(zoomGesture(fitted: fitted, container: geo.size), isEnabled: !lensOn)
-                .simultaneousGesture(lensGesture, isEnabled: lensOn)
-                .onTapGesture(count: 2) { if !lensOn { toggleZoom(fitted: fitted, container: geo.size) } }
+                .gesture(zoomGesture(fitted: fitted, container: geo.size))
+                .onTapGesture(count: 2) { toggleZoom(fitted: fitted, container: geo.size) }
                 .onTapGesture(count: 1) { onSingleTap() }
                 .onAppear {
                     if ScreenshotHooks.zoom { scale = 3; baseScale = 3 }
-                    if lensOn {
-                        lensCenter = CGPoint(x: geo.size.width * 0.55, y: geo.size.height * 0.4)
-                        lensPlaced = true
-                    }
-                }
-                .onChange(of: lensOn) { _, on in
-                    if on {
-                        withAnimation(.easeOut(duration: 0.25)) { scale = 1; baseScale = 1; offset = .zero; baseOffset = .zero }
-                        lensCenter = CGPoint(x: geo.size.width / 2, y: geo.size.height * 0.42)
-                        lensPlaced = true
-                    } else {
-                        lensPlaced = false
-                    }
                 }
                 .accessibilityElement()
                 .accessibilityLabel(Text(plate.latin))
@@ -337,14 +310,6 @@ struct ZoomableSheet: View {
             .frame(width: fitted.width, height: fitted.height)
     }
 
-    private var lensGesture: some Gesture {
-        DragGesture(minimumDistance: 0)
-            .onChanged { value in
-                // Hold the glass just above the fingertip so the finger does not hide it.
-                lensCenter = CGPoint(x: value.location.x, y: value.location.y - lensRadius * 0.9)
-                lensPlaced = true
-            }
-    }
 
     private func zoomGesture(fitted: CGSize, container: CGSize) -> some Gesture {
         let magnify = MagnifyGesture()

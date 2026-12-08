@@ -32,7 +32,6 @@ enum ScreenshotHooks {
     static var volume: Int? { intValue("screenVolume") }
     static var sheetPlate: Int? { intValue("screenSheet") }
     static var expandLabel: Bool { flag("screenExpand") }
-    static var lens: Bool { flag("screenLens") }
     static var contents: Bool { flag("screenContents") }
     /// Expands the label 1.5 s after the sheet appears, to profile the animation.
     static var autoExpand: Bool { flag("screenAutoExpand") }
