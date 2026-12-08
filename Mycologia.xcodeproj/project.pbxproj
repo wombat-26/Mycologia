@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		B1A0000000000000000000C8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B1A0000000000000000000A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B1A0000000000000000000A6;
+			remoteInfo = Mycologia;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		B1A0000000000000000000A1 /* Mycologia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mycologia.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1A0000000000000000000C1 /* MycologiaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MycologiaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = Mycologia;
 			sourceTree = "<group>";
 		};
+		B1A0000000000000000000C2 /* MycologiaUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MycologiaUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		B1A0000000000000000000A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1A0000000000000000000C3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				B1A0000000000000000000A2 /* Mycologia */,
+				B1A0000000000000000000C2 /* MycologiaUITests */,
 				B1A0000000000000000000A5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				B1A0000000000000000000A1 /* Mycologia.app */,
+				B1A0000000000000000000C1 /* MycologiaUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = B1A0000000000000000000A1 /* Mycologia.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B1A0000000000000000000C6 /* MycologiaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1A0000000000000000000CA /* Build configuration list for PBXNativeTarget "MycologiaUITests" */;
+			buildPhases = (
+				B1A0000000000000000000C4 /* Sources */,
+				B1A0000000000000000000C3 /* Frameworks */,
+				B1A0000000000000000000C5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B1A0000000000000000000C9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B1A0000000000000000000C2 /* MycologiaUITests */,
+			);
+			name = MycologiaUITests;
+			packageProductDependencies = (
+			);
+			productName = MycologiaUITests;
+			productReference = B1A0000000000000000000C1 /* MycologiaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					B1A0000000000000000000A6 = {
 						CreatedOnToolsVersion = 27.2;
+					};
+					B1A0000000000000000000C6 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = B1A0000000000000000000A6;
 					};
 				};
 			};
@@ -101,12 +153,20 @@
 			projectRoot = "";
 			targets = (
 				B1A0000000000000000000A6 /* Mycologia */,
+				B1A0000000000000000000C6 /* MycologiaUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		B1A0000000000000000000A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1A0000000000000000000C5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -123,7 +183,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B1A0000000000000000000C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B1A0000000000000000000C9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B1A0000000000000000000A6 /* Mycologia */;
+			targetProxy = B1A0000000000000000000C8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		B1A0000000000000000000B1 /* Debug */ = {
@@ -255,6 +330,42 @@
 			};
 			name = Release;
 		};
+		B1A0000000000000000000D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 76X3T92345;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.wombat26.MycologiaUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mycologia;
+			};
+			name = Debug;
+		};
+		B1A0000000000000000000D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 76X3T92345;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.wombat26.MycologiaUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mycologia;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -272,6 +383,15 @@
 			buildConfigurations = (
 				B1A0000000000000000000B1 /* Debug */,
 				B1A0000000000000000000B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1A0000000000000000000CA /* Build configuration list for PBXNativeTarget "MycologiaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1A0000000000000000000D1 /* Debug */,
+				B1A0000000000000000000D2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

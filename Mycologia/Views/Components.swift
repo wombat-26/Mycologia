@@ -1,23 +1,96 @@
 import SwiftUI
 
 /// Laid-paper background: a tiled texture multiplied over the paper colour, with a soft vignette.
+/// With a `seed` (a folio leaf), the texture is shifted and mirrored and the leaf gets its own
+/// foxing spots, so no two leaves are stained in the same places.
 struct PaperBackground: View {
     var strength: Double = 1
+    var seed: Int? = nil
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ZStack {
             Theme.paper
-            Image("PaperTexture")
-                .resizable(resizingMode: .tile)
+            texture
                 .blendMode(scheme == .dark ? .softLight : .multiply)
                 .opacity((scheme == .dark ? 0.35 : 0.9) * strength)
+            if let seed {
+                Foxing(seed: seed)
+                    .opacity(strength)
+            }
             RadialGradient(colors: [.clear, Theme.paperDeep.opacity(0.55 * strength)],
                            center: .center, startRadius: 120, endRadius: 720)
                 .blendMode(.multiply)
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private var texture: some View {
+        if let seed {
+            // One untiled texture, larger than the leaf, shifted and mirrored per leaf:
+            // no seams, and the fibres and spots fall differently on every page.
+            var g = SeededGenerator(seed: UInt64(seed) &+ 7919)
+            let fx = CGFloat.random(in: 0...1, using: &g)
+            let fy = CGFloat.random(in: 0...1, using: &g)
+            let flipX: CGFloat = Bool.random(using: &g) ? -1 : 1
+            let flipY: CGFloat = Bool.random(using: &g) ? -1 : 1
+            GeometryReader { geo in
+                let side = max(geo.size.width, geo.size.height) * 1.35
+                Image("PaperTexture")
+                    .resizable()
+                    .frame(width: side, height: side)
+                    .scaleEffect(x: flipX, y: flipY)
+                    .offset(x: -(side - geo.size.width) * fx, y: -(side - geo.size.height) * fy)
+            }
+            .clipped()
+        } else {
+            Image("PaperTexture")
+                .resizable(resizingMode: .tile)
+        }
+    }
+}
+
+/// Foxing: a few brown age spots, scattered differently on every leaf.
+private struct Foxing: View {
+    let seed: Int
+
+    private struct Spot: Identifiable {
+        let id: Int
+        let name: String
+        let x, y, size, rotation, opacity: Double
+    }
+
+    private var spots: [Spot] {
+        var g = SeededGenerator(seed: UInt64(seed) &* 31 &+ 101)
+        let count = Int.random(in: 2...6, using: &g)
+        return (0..<count).map { i in
+            // Mostly small foxing, now and then a larger, fainter tide mark.
+            let large = Double.random(in: 0...1, using: &g) < 0.25
+            return Spot(id: i,
+                        name: "Stain\(Int.random(in: 1...6, using: &g))",
+                        x: .random(in: 0.04...0.96, using: &g),
+                        y: .random(in: 0.04...0.96, using: &g),
+                        size: large ? .random(in: 90...170, using: &g) : .random(in: 14...60, using: &g),
+                        rotation: .random(in: 0..<360, using: &g),
+                        opacity: large ? .random(in: 0.06...0.12, using: &g) : .random(in: 0.10...0.24, using: &g))
+        }
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            ForEach(spots) { spot in
+                Image(spot.name)
+                    .resizable()
+                    .frame(width: spot.size, height: spot.size)
+                    .rotationEffect(.degrees(spot.rotation))
+                    .position(x: geo.size.width * spot.x, y: geo.size.height * spot.y)
+                    .opacity(spot.opacity)
+                    .blendMode(.multiply)
+            }
+        }
+        .drawingGroup()
+        .allowsHitTesting(false)
     }
 }
 
@@ -33,59 +106,6 @@ struct LampLight: View {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-    }
-}
-
-/// A brass-rimmed Victorian hand lens drawn over magnified content.
-struct HandLens<Content: View>: View {
-    let center: CGPoint
-    let radius: CGFloat
-    let zoom: CGFloat
-    let containerSize: CGSize
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        ZStack {
-            content
-                .scaleEffect(zoom, anchor: UnitPoint(x: center.x / max(containerSize.width, 1),
-                                                     y: center.y / max(containerSize.height, 1)))
-                .frame(width: containerSize.width, height: containerSize.height)
-                .mask(
-                    Circle()
-                        .frame(width: radius * 2, height: radius * 2)
-                        .position(center)
-                )
-            // Glass: inner shadow and glint.
-            Circle()
-                .fill(RadialGradient(colors: [.clear, .clear, .black.opacity(0.28)],
-                                     center: .center, startRadius: 0, endRadius: radius))
-                .frame(width: radius * 2, height: radius * 2)
-                .position(center)
-            Circle()
-                .fill(RadialGradient(colors: [.white.opacity(0.45), .clear],
-                                     center: .center, startRadius: 0, endRadius: radius * 0.35))
-                .frame(width: radius * 0.7, height: radius * 0.7)
-                .position(x: center.x - radius * 0.38, y: center.y - radius * 0.42)
-            // Brass rim and handle.
-            Circle()
-                .strokeBorder(
-                    AngularGradient(colors: [Theme.gilt, Color(red: 0.42, green: 0.30, blue: 0.12), Theme.gilt,
-                                             Color(red: 0.95, green: 0.82, blue: 0.5), Theme.gilt],
-                                    center: .center),
-                    lineWidth: 7)
-                .frame(width: radius * 2 + 7, height: radius * 2 + 7)
-                .position(center)
-                .shadow(color: .black.opacity(0.45), radius: 8, y: 4)
-            Capsule()
-                .fill(LinearGradient(colors: [Color(red: 0.36, green: 0.22, blue: 0.12), Color(red: 0.2, green: 0.12, blue: 0.07)],
-                                     startPoint: .leading, endPoint: .trailing))
-                .frame(width: 16, height: radius * 0.95)
-                .rotationEffect(.degrees(-38))
-                .position(x: center.x + radius * 0.98, y: center.y + radius * 1.18)
-                .shadow(color: .black.opacity(0.4), radius: 4, y: 3)
-        }
-        .frame(width: containerSize.width, height: containerSize.height)
-        .allowsHitTesting(false)
     }
 }
 
@@ -161,12 +181,21 @@ struct CautionBadge: View {
 struct SpecimenLabel: View {
     let plate: Plate
     var compact = false
+    /// Shows a bookmark when the plate is in the field journal.
+    var favorite = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: compact ? 4 : 8) {
             HStack(alignment: .firstTextBaseline) {
                 Lettering(text: plate.plateTitle, size: 11)
                 Spacer()
+                if favorite {
+                    Image(systemName: "bookmark.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.carmine)
+                        .accessibilityLabel(Text("In the field journal"))
+                        .transition(.scale.combined(with: .opacity))
+                }
                 if plate.caution { CautionBadge() }
             }
             Text(plate.latin)

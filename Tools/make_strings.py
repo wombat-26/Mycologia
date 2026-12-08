@@ -3,6 +3,7 @@
 import json, os, re, glob
 root = os.path.expanduser('~/BritishMycology/Mycologia')
 DE = {
+ "In the field journal": "Im Feldbuch",
  "Not a field guide": "Kein Pilzführer",
  "A book from 1847": "Ein Buch von 1847",
  "The plates and texts date from 1847 to 1855. Some fungi then thought edible are now known to be poisonous, and many names have changed. This app is not a field guide: never identify or eat a mushroom on the strength of it.":
@@ -41,8 +42,6 @@ DE = {
  "Close": "Schließen",
  "Previous plate": "Vorherige Tafel",
  "Next plate": "Nächste Tafel",
- "Put the lens away": "Lupe weglegen",
- "Hand lens": "Handlupe",
  "Remove from field journal": "Aus dem Feldbuch entfernen",
  "Add to field journal": "Ins Feldbuch aufnehmen",
  "Share": "Teilen",

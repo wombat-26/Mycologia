@@ -121,7 +121,7 @@ struct FolioPage: View {
         let tilt = motion.tilt
         GeometryReader { geo in
             ZStack {
-                PaperBackground()
+                PaperBackground(seed: plate.key)
                 VStack(spacing: 14) {
                     Lettering(text: plate.plateTitle, size: 12)
                         .padding(.top, geo.safeAreaInsets.top + 56)
@@ -221,7 +221,7 @@ struct PageCurlView: UIViewControllerRepresentable {
         }
 
         func back(of i: Int) -> BackHost {
-            let host = BackHost(rootView: LeafVerso())
+            let host = BackHost(rootView: LeafVerso(seed: parent.plates[min(i, parent.plates.count - 1)].key + 5000))
             host.pageIndex = i
             host.view.backgroundColor = UIColor(Theme.paper)
             return host
@@ -254,9 +254,11 @@ struct PageCurlView: UIViewControllerRepresentable {
 
 /// Reverse side of a folio leaf: matte, aged paper with a soft fold shadow at the spine.
 struct LeafVerso: View {
+    let seed: Int
+
     var body: some View {
         ZStack {
-            PaperBackground(strength: 1.15)
+            PaperBackground(strength: 1.15, seed: seed)
             LinearGradient(colors: [Theme.paperDeep.opacity(0.35), .clear, .clear],
                            startPoint: .trailing, endPoint: .leading)
                 .blendMode(.multiply)
