@@ -111,17 +111,6 @@
         }
       }
     },
-    "Anna Maria Hussey, 1847" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anna Maria Hussey, 1847"
-          }
-        }
-      }
-    },
     "Both sisters" : {
       "localizations" : {
         "de" : {
@@ -382,17 +371,6 @@
         }
       }
     },
-    "Mycologia presents the ninety hand-coloured plates of the first series of Illustrations of British Mycology (1847) by Anna Maria Hussey and her sister Frances Reed." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mycologia zeigt die neunzig handkolorierten Tafeln der ersten Folge von Illustrations of British Mycology (1847) von Anna Maria Hussey und ihrer Schwester Frances Reed."
-          }
-        }
-      }
-    },
     "Named in their honour" : {
       "localizations" : {
         "de" : {
@@ -429,17 +407,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keine Belege"
-          }
-        }
-      }
-    },
-    "Not a field guide" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kein Pilzführer"
           }
         }
       }
@@ -640,17 +607,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tafeln und Texte stammen aus den Jahren 1847 bis 1855. Manche Pilze, die damals als essbar galten, sind heute als giftig bekannt, und viele Namen haben sich geändert. Die App ist kein Pilzführer: Bestimmen oder essen Sie keinen Pilz auf ihrer Grundlage."
-          }
-        }
-      }
-    },
-    "The plates are in the public domain. The scans come from Artvee; where the lettering at the foot of a plate is cut off, the name is taken from Hussey's own text." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Tafeln sind gemeinfrei. Die Scans stammen von Artvee; wo die Beschriftung am Fuß einer Tafel abgeschnitten ist, stammt der Name aus Husseys eigenem Text."
           }
         }
       }
