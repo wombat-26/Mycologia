@@ -4,7 +4,6 @@ import json, os, re, glob
 root = os.path.expanduser('~/BritishMycology/Mycologia')
 DE = {
  "In the field journal": "Im Feldbuch",
- "Not a field guide": "Kein Pilzführer",
  "A book from 1847": "Ein Buch von 1847",
  "The plates and texts date from 1847 to 1855. Some fungi then thought edible are now known to be poisonous, and many names have changed. This app is not a field guide: never identify or eat a mushroom on the strength of it.":
    "Tafeln und Texte stammen aus den Jahren 1847 bis 1855. Manche Pilze, die damals als essbar galten, sind heute als giftig bekannt, und viele Namen haben sich geändert. Die App ist kein Pilzführer: Bestimmen oder essen Sie keinen Pilz auf ihrer Grundlage.",
@@ -45,7 +44,6 @@ DE = {
  "Remove from field journal": "Aus dem Feldbuch entfernen",
  "Add to field journal": "Ins Feldbuch aufnehmen",
  "Share": "Teilen",
- "Anna Maria Hussey, 1847": "Anna Maria Hussey, 1847",
  "Hussey's name": "Husseys Name",
  "Drawn by": "Gezeichnet von",
  "Signature": "Signatur",
@@ -71,14 +69,10 @@ DE = {
  "Sources": "Quellen",
  "Show in herbarium": "Im Herbarium zeigen",
  "About": "Über",
- "Mycologia presents the ninety hand-coloured plates of the first series of Illustrations of British Mycology (1847) by Anna Maria Hussey and her sister Frances Reed.":
-   "Mycologia zeigt die neunzig handkolorierten Tafeln der ersten Folge von Illustrations of British Mycology (1847) von Anna Maria Hussey und ihrer Schwester Frances Reed.",
  "Not a field guide. Never eat a wild mushroom on the strength of a picture or of this app. Nineteenth-century advice on edibility is often wrong.":
    "Kein Bestimmungsbuch. Essen Sie niemals einen Wildpilz aufgrund eines Bildes oder dieser App. Angaben des 19. Jahrhunderts zur Essbarkeit sind oft falsch.",
  "Every enlarged sheet shows the name lettered on the plate, the Latin name used today, and the English and German common names. An asterisk marks names rendered from Hussey's where no established common name exists.":
    "Jede vergrößerte Tafel zeigt den auf der Tafel gedruckten Namen, den heute gültigen lateinischen Namen sowie den englischen und den deutschen Namen. Ein Sternchen kennzeichnet Namen, die mangels etablierter Bezeichnung nach Husseys Namen übertragen wurden.",
- "The plates are in the public domain. The scans come from Artvee; where the lettering at the foot of a plate is cut off, the name is taken from Hussey's own text.":
-   "Die Tafeln sind gemeinfrei. Die Scans stammen von Artvee; wo die Beschriftung am Fuß einer Tafel abgeschnitten ist, stammt der Name aus Husseys eigenem Text.",
 }
 PLURALS = {"%lld plates": (("%lld plate", "%lld plates"), ("%lld Tafel", "%lld Tafeln"))}
 
@@ -90,9 +84,31 @@ for k, ((en1, enN), (de1, deN)) in PLURALS.items():
     strings[k] = {"localizations": {
         "en": {"variations": {"plural": {"one": unit(en1), "other": unit(enN)}}},
         "de": {"variations": {"plural": {"one": unit(de1), "other": unit(deN)}}}}}
-cat = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
+# Write the catalog exactly as Xcode does, so building in Xcode leaves the file unchanged:
+# two-space indent, " : " after keys, string keys in Foundation's localizedCompare order
+# (done by Tools/sort_keys.swift), other keys alphabetically, no trailing newline.
+import subprocess
+def xcode_sort(keys):
+    swift = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sort_keys.swift')
+    out = subprocess.run(['swift', swift], input="\n".join(keys) + "\n",
+                         capture_output=True, text=True, check=True).stdout
+    order = out.split("\n")[:len(keys)]
+    assert sorted(order) == sorted(keys), "key round trip failed"
+    return order
+
+def dump(v, level, top_order=None):
+    pad = "  " * level
+    if isinstance(v, dict):
+        if not v: return "{\n\n" + pad + "}"
+        keys = top_order if top_order is not None else sorted(v)
+        items = [pad + "  " + json.dumps(k, ensure_ascii=False) + " : " + dump(v[k], level + 1) for k in keys]
+        return "{\n" + ",\n".join(items) + "\n" + pad + "}"
+    return json.dumps(v, ensure_ascii=False)
+
+body = dump(strings, 1, top_order=xcode_sort(list(strings)))
+text = ('{\n  "sourceLanguage" : "en",\n  "strings" : ' + body + ',\n  "version" : "1.0"\n}')
 out = os.path.join(root, 'Resources', 'Localizable.xcstrings')
-json.dump(cat, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+open(out, 'w', encoding='utf-8').write(text)
 
 # Check sources for literal keys
 pat = re.compile(r'(?:Text|Label|Button|Tab|ContentUnavailableView|String\(localized:|fact)\(\s*"((?:[^"\\]|\\.)*)"')
