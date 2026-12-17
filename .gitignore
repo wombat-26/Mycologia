@@ -4,3 +4,5 @@ DerivedData/
 *.xcuserstate
 _source/
 .build-counter
+fastlane/screenshots/
+fastlane/report.xml
