@@ -10,10 +10,27 @@ struct PlateSheetView: View {
     @State private var labelExpanded = ScreenshotHooks.expandLabel
     @State private var chromeHidden = false
     @State private var sheetHeight: CGFloat = 800
+    @State private var sheetWidth: CGFloat = 400
     @State private var detailsHeight: CGFloat = 0
     @State private var shareButtonFrame: CGRect = .zero
 
     private var plate: Plate { plates[index] }
+
+    /// Wide screens (iPhone Duo open, iPad, landscape): plate on the left, label in a column on the right.
+    private var isWide: Bool { FolioPage.isWide(CGSize(width: sheetWidth, height: sheetHeight)) }
+
+    private var zoomable: some View {
+        ZoomableSheet(plate: plate, onSwipe: { step($0) }) {
+            if labelExpanded {
+                collapseLabel()
+            } else {
+                withAnimation(.easeInOut(duration: 0.25)) { chromeHidden.toggle() }
+            }
+        }
+        .id(plate.key)
+        .transition(.opacity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,32 +39,35 @@ struct PlateSheetView: View {
                 .opacity(chromeHidden ? 0 : 1)
                 .zIndex(2)
 
-            // The plate takes whatever space the label leaves, so an expanded label
-            // pushes it up and shrinks it instead of covering it.
-            ZoomableSheet(plate: plate, onSwipe: { step($0) }) {
-                if labelExpanded {
-                    collapseLabel()
-                } else {
-                    withAnimation(.easeInOut(duration: 0.25)) { chromeHidden.toggle() }
+            if isWide {
+                HStack(alignment: .bottom, spacing: 20) {
+                    zoomable
+                        .padding(.vertical, 8)
+                    label
+                        .frame(width: min(400, sheetWidth * 0.38))
+                        .padding(.bottom, 8)
+                        .zIndex(1)
                 }
-            }
-            .id(plate.key)
-            .transition(.opacity)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.vertical, 8)
+                .padding(.horizontal, 16)
+            } else {
+                // The plate takes whatever space the label leaves, so an expanded label
+                // pushes it up and shrinks it instead of covering it.
+                zoomable
+                    .padding(.vertical, 8)
 
-            // The Latin name stays on screen even when the rest of the chrome is hidden.
-            label
-                .padding(.horizontal, 12)
-                .padding(.bottom, 8)
-                .zIndex(1)
+                // The Latin name stays on screen even when the rest of the chrome is hidden.
+                label
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+                    .zIndex(1)
+            }
         }
         .background {
             PaperBackground(seed: plate.key)
                 .ignoresSafeArea()
                 .onTapGesture { if labelExpanded { collapseLabel() } }
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { sheetHeight = $0 }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { sheetHeight = $0.height; sheetWidth = $0.width }
         .task {
             if ScreenshotHooks.share {
                 try? await Task.sleep(for: .seconds(1.5))
@@ -105,13 +125,17 @@ struct PlateSheetView: View {
             }
             .padding(.horizontal, 14)
             .padding(.top, 6)
+            .cornerClearance()
         }
         .tint(Theme.ink)
     }
 
     /// Height the detail text may take before it scrolls: the card stops at about two thirds of the
     /// screen so the plate above stays visible.
-    private var maxDetailsHeight: CGFloat { max(120, sheetHeight * 0.66 - 240) }
+    private var maxDetailsHeight: CGFloat {
+        // Beside the plate the card may grow almost to the toolbar.
+        isWide ? max(120, sheetHeight - 300) : max(120, sheetHeight * 0.66 - 240)
+    }
     private var detailsScroll: Bool { detailsHeight > maxDetailsHeight + 0.5 }
 
     private var label: some View {

@@ -94,6 +94,24 @@ private struct Foxing: View {
     }
 }
 
+/// Keeps a top toolbar clear of rounded display corners. Where the status bar sits at the side
+/// (iPhone Duo) the top safe area is zero, so the buttons would run into the corner curve.
+struct CornerClearance: ViewModifier {
+    @State private var safeTop: CGFloat = 50
+
+    func body(content: Content) -> some View {
+        let tight = safeTop < 20
+        content
+            .padding(.top, tight ? 16 : 0)
+            .padding(.horizontal, tight ? 18 : 0)
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { safeTop = $0 }
+    }
+}
+
+extension View {
+    func cornerClearance() -> some View { modifier(CornerClearance()) }
+}
+
 /// A warm lamp-light sheen that slides with the tilt of the device.
 struct LampLight: View {
     let tilt: CGSize
