@@ -1,0 +1,23 @@
+# fastlane deliver: uploads the App Store texts and screenshots for Mycologia.
+# Run from the project folder:  fastlane metadata   (see Fastfile)
+# Texts:        fastlane/metadata/<locale>/*.txt   (written by fastlane/make_metadata.py)
+# Screenshots:  fastlane/screenshots/<locale>/*.png (made by Tools/appstore_shots.sh)
+
+app_identifier "de.wombat26.Mycologia"
+platform "ios"
+app_version "1.0"
+
+languages ["en-GB", "en-US", "de-DE"]
+metadata_path "./fastlane/metadata"
+screenshots_path "./fastlane/screenshots"
+
+# Texts and screenshots only: no build, no review submission, no release.
+skip_binary_upload true
+skip_app_version_update false
+overwrite_screenshots true
+submit_for_review false
+automatic_release false
+
+# Show the HTML preview and ask before changing anything in App Store Connect.
+force false
+run_precheck_before_submit false
