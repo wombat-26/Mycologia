@@ -6,3 +6,4 @@ _source/
 .build-counter
 fastlane/screenshots/
 fastlane/report.xml
+fastlane/Preview.html
