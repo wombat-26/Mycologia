@@ -1,21 +1,24 @@
-# Mycologia lanes. The App Store Connect API key is read from environment variables,
-# so no secret is ever stored in this public repository. Put these in ~/.zshrc:
-#   export ASC_KEY_ID="ABC123DEFG"
-#   export ASC_ISSUER_ID="00000000-0000-0000-0000-000000000000"
-#   export ASC_KEY_PATH="$HOME/.appstoreconnect/AuthKey_ABC123DEFG.p8"
+# Mycologia lanes. The App Store Connect API key never goes into this public repository.
+# It is found automatically in ~/.appstoreconnect/:
+#   AuthKey_<KEYID>.p8   the key downloaded from App Store Connect (the key ID is in the name)
+#   issuer_id            one line: the Issuer ID shown above the key list in App Store Connect
+# ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH in the environment take precedence, if set.
 
 default_platform(:ios)
 
 platform :ios do
   def asc_key
-    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH].each do |name|
-      UI.user_error!("#{name} is not set; see the comment at the top of fastlane/Fastfile") if ENV[name].to_s.empty?
-    end
-    app_store_connect_api_key(
-      key_id: ENV["ASC_KEY_ID"],
-      issuer_id: ENV["ASC_ISSUER_ID"],
-      key_filepath: ENV["ASC_KEY_PATH"]
-    )
+    dir = File.expand_path("~/.appstoreconnect")
+    path = ENV["ASC_KEY_PATH"].to_s
+    path = Dir[File.join(dir, "AuthKey_*.p8")].first.to_s if path.empty?
+    UI.user_error!("No AuthKey_*.p8 found in #{dir}") if path.empty? || !File.exist?(path)
+    key_id = ENV["ASC_KEY_ID"].to_s
+    key_id = File.basename(path)[/AuthKey_(\w+)\.p8/, 1].to_s if key_id.empty?
+    issuer_file = File.join(dir, "issuer_id")
+    issuer = ENV["ASC_ISSUER_ID"].to_s
+    issuer = File.read(issuer_file).strip if issuer.empty? && File.exist?(issuer_file)
+    UI.user_error!("Issuer ID missing: put it into #{issuer_file}") if issuer.empty?
+    app_store_connect_api_key(key_id: key_id, issuer_id: issuer, key_filepath: path)
   end
 
   desc "Check the texts against Apple's limits, then upload texts and screenshots"
