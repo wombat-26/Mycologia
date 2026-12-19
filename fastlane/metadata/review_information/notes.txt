@@ -1,0 +1,30 @@
+WHAT MYCOLOGIA IS
+Mycologia is a digital edition of one book: "Illustrations of British Mycology" by Anna Maria Hussey, published in London in 1847 (first series, 90 plates) and 1855 (second series, 50 plates). The app shows all 140 hand-coloured plates as a page-turning folio, with the original plate titles, today's Latin, English and German names, and a short chapter about Mrs Hussey and her sister Frances, among the first women to draw and publish fungi in Britain.
+
+WHY IT EXISTS
+The app was made to bring these two women back into memory. Anna Maria Hussey and Frances Reed were pioneers of mycology at a time when botany was thought a fitting pastime for ladies but fungi were not, and their work has been largely forgotten. Mycologia puts their names and their plates in front of people again.
+
+AUDIENCE AND VALUE
+People who love natural history, botanical art, old books and the history of science, and readers interested in women in early science. The original book is rare; Mycologia makes it readable and searchable on iPhone and iPad.
+
+NOT A FIELD GUIDE
+On first launch the app shows a notice that it reproduces knowledge from the first half of the 19th century and must not be used to identify fungi for eating. The app gives no edibility advice.
+
+HOW TO USE IT
+No account, no login, no setup, no sample files. Open the app, dismiss the notice, then:
+- Folio: swipe to turn pages; the menu at the top switches between the first and second series.
+- Tap a plate to open it, pinch to zoom, tap "About this plate" for names and notes, tap the bookmark to save it.
+- Herbarium: search all plates by Latin, English or German name.
+- Mrs Hussey: the story of the author and her sister.
+
+EXTERNAL SERVICES
+None. All plates and texts are bundled in the app. No networking, analytics, advertising, tracking or AI services. The only links open the source pages of the scans in Safari (Biodiversity Heritage Library, Artvee). Sharing uses the standard iOS share sheet.
+
+REGIONS
+The app works the same in all regions. It is localised in English and German.
+
+THIRD-PARTY MATERIAL
+The plates were published in 1847 and 1855; Anna Maria Hussey died in 1853. The works are in the public domain. Scans: first series from Artvee's public-domain collection, second series from the Biodiversity Heritage Library (NYBG LuEsther T. Mertz Library). Each plate shows its source in the app. All texts were written by the developer.
+
+IN-APP PURCHASES
+None. No purchases, subscriptions or ads.
