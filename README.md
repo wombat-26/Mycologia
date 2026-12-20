@@ -52,3 +52,7 @@ Plates, First Series: Artvee (public domain). Plates, Second Series: Biodiversit
 Mertz Library (not in copyright). Text: Hussey 1847 via Internet Archive / Biodiversity Heritage
 Library. Biography: Wikipedia; Hayes (Kent) History Society; Linda Hall Library "Women's Work";
 Kent Maps Online. Names: Catalogue of Life, NBN Atlas, Rote Liste der Großpilze Deutschlands.
+
+## License
+
+The code is under the MIT licence, see [LICENSE](LICENSE). The plates and the 1847 and 1855 texts are in the public domain (see Sources).
