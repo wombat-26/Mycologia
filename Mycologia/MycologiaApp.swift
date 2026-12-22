@@ -5,6 +5,7 @@ import UIKit
 struct MycologiaApp: App {
     @State private var store = PlateStore()
     @State private var motion = TiltMotion()
+    @State private var reviewReminder = ReviewReminder()
 
     init() {
         // Serif titles in ink, in keeping with the 1847 lettering.
@@ -25,6 +26,7 @@ struct MycologiaApp: App {
             RootView()
                 .environment(store)
                 .environment(motion)
+                .environment(reviewReminder)
                 // The parchment look is the design; the app stays light in system dark mode.
                 .preferredColorScheme(.light)
         }

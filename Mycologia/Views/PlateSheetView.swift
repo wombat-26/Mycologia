@@ -7,6 +7,7 @@ struct PlateSheetView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(PlateStore.self) private var store
+    @Environment(ReviewReminder.self) private var reviewReminder
     @State private var labelExpanded = ScreenshotHooks.expandLabel
     @State private var chromeHidden = false
     @State private var sheetHeight: CGFloat = 800
@@ -86,6 +87,8 @@ struct PlateSheetView: View {
         }
         .statusBarHidden(chromeHidden)
         .sensoryFeedback(.selection, trigger: index)
+        .onChange(of: index, initial: true) { reviewReminder.plateOpened() }
+        .onDisappear { reviewReminder.sheetClosed() }
     }
 
     private var topBar: some View {

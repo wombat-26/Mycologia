@@ -111,6 +111,16 @@
         }
       }
     },
+    "App by Matthias Eckardt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App von Matthias Eckardt"
+          }
+        }
+      }
+    },
     "Both series" : {
       "localizations" : {
         "de" : {
@@ -441,6 +451,16 @@
         }
       }
     },
+    "Opens the author's website in the browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Website des Autors im Browser"
+          }
+        }
+      }
+    },
     "Opens the enlarged sheet" : {
       "localizations" : {
         "de" : {
@@ -497,6 +517,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vorherige Tafel"
+          }
+        }
+      }
+    },
+    "Rate Mycologia in the App Store" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mycologia im App Store bewerten"
           }
         }
       }
@@ -667,6 +697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verstanden"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
           }
         }
       }
