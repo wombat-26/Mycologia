@@ -12,6 +12,10 @@ struct PlateSheetView: View {
     @State private var sheetHeight: CGFloat = 800
     @State private var sheetWidth: CGFloat = 400
     @State private var detailsHeight: CGFloat = 0
+    /// Wide layout: height of the row beside the plate, and of the card minus its scrolling text,
+    /// so the text gets exactly the room that is left instead of a guessed share of the screen.
+    @State private var wideRowHeight: CGFloat = 0
+    @State private var cardChromeHeight: CGFloat = 0
     @State private var shareButtonFrame: CGRect = .zero
 
     private var plate: Plate { plates[index] }
@@ -49,6 +53,8 @@ struct PlateSheetView: View {
                         .zIndex(1)
                 }
                 .padding(.horizontal, 16)
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { wideRowHeight = $0 }
             } else {
                 // The plate takes whatever space the label leaves, so an expanded label
                 // pushes it up and shrinks it instead of covering it.
@@ -133,8 +139,12 @@ struct PlateSheetView: View {
     /// Height the detail text may take before it scrolls: the card stops at about two thirds of the
     /// screen so the plate above stays visible.
     private var maxDetailsHeight: CGFloat {
-        // Beside the plate the card may grow almost to the toolbar.
-        isWide ? max(120, sheetHeight - 300) : max(120, sheetHeight * 0.66 - 240)
+        // Beside the plate the card may grow up to the toolbar: the row height minus the card's
+        // own name block, button and insets, with a small gap at the top.
+        if isWide, wideRowHeight > 0, cardChromeHeight > 0 {
+            return max(120, wideRowHeight - 8 - 12 - cardChromeHeight)
+        }
+        return isWide ? max(120, sheetHeight - 300) : max(120, sheetHeight * 0.66 - 240)
     }
     private var detailsScroll: Bool { detailsHeight > maxDetailsHeight + 0.5 }
 
@@ -209,12 +219,14 @@ struct PlateSheetView: View {
                 .frame(height: min(max(detailsHeight, 1), maxDetailsHeight))
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollIndicators(detailsScroll ? .visible : .hidden)
+                .scrollIndicatorsFlash(trigger: detailsScroll)
                 .mask {
                     VStack(spacing: 0) {
                         Color.black
+                        // A long, soft fade, so the text clearly runs on instead of looking cut off.
                         LinearGradient(colors: [.black, detailsScroll ? .clear : .black],
                                        startPoint: .top, endPoint: .bottom)
-                            .frame(height: 18)
+                            .frame(height: detailsScroll ? 44 : 18)
                     }
                 }
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
@@ -233,6 +245,11 @@ struct PlateSheetView: View {
             .accessibilityIdentifier("labelToggle")
         }
         .padding(look.contentInsets())
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { total in
+            // Everything in the card except the scrolling text.
+            let chrome = total - (labelExpanded ? min(max(detailsHeight, 1), maxDetailsHeight) : 0)
+            if labelExpanded, abs(chrome - cardChromeHeight) > 0.5 { cardChromeHeight = chrome }
+        }
         .background { AgedCardBackground(look: look) }
         .opacity(chromeHidden ? 0.92 : 1)
         .scaleEffect(chromeHidden ? 0.98 : 1, anchor: .bottom)
