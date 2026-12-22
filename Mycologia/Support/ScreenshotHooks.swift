@@ -41,6 +41,9 @@ enum ScreenshotHooks {
     /// Opens the sheet zoomed in, to check that the toolbar stays above the plate.
     static var zoom: Bool { flag("screenZoom") }
 
+    /// Screenshot and test runs never ask for a rating, unless -screenReview YES is given.
+    static var reviewAllowed: Bool { !skipCover || flag("screenReview") }
+
     private static func intValue(_ key: String) -> Int? {
         #if DEBUG
         let v = defaults.integer(forKey: key)
