@@ -4,10 +4,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "metadata")
 REPO = "https://github.com/wombat-26/Mycologia"
 
 GB = dict(
-name="Mycologia",
-subtitle="Victorian fungus plates, 1847",
+name="Mycologia: Vintage Mushrooms",
+subtitle="Victorian Fungi Illustrations",
 promotional_text="All 140 hand-coloured plates from Anna Maria Hussey's Illustrations of British Mycology (1847–1855), with today's Latin names and English and German common names.",
-keywords="mushroom,fungi,toadstool,botanical,illustration,Hussey,natural history,lithograph,herbarium,vintage",
+keywords="mycology,fungus,toadstool,botanical,plates,Hussey,natural,history,art,book,lithograph,herbarium",
 description="""Mycologia brings back one of the most beautiful books ever made about fungi: Illustrations of British Mycology by Anna Maria Hussey, published in London between 1847 and 1855.
 
 Hussey and her sister Frances Reed drew and hand-coloured every plate themselves, at a time when women were expected to paint roses rather than toadstools. Their lithographs show fungi as they found them in the woods and pastures of Kent: with moss, rot, beech-mast and the occasional slug.
@@ -42,7 +42,7 @@ Mycologia presents a book from the 1840s. Some fungi then thought edible are now
 US = dict(GB)
 US.update(
 promotional_text="All 140 hand-colored plates from Anna Maria Hussey's Illustrations of British Mycology (1847–1855), with today's Latin names and English and German common names.",
-keywords="mushroom,fungi,toadstool,botanical,illustration,Hussey,natural history,lithograph,herbarium,vintage",
+keywords="mycology,fungus,toadstool,botanical,plates,Hussey,natural,history,art,book,lithograph,herbarium",
 )
 US["description"] = (GB["description"]
     .replace("hand-coloured", "hand-colored")
@@ -50,10 +50,10 @@ US["description"] = (GB["description"]
     .replace("honour", "honor"))
 
 DE = dict(
-name="Mycologia",
+name="Mycologia: Historische Pilze",
 subtitle="Pilztafeln von 1847 bis 1855",
 promotional_text="Alle 140 handkolorierten Tafeln aus Anna Maria Husseys Illustrations of British Mycology (1847–1855), mit heutigen lateinischen, deutschen und englischen Namen.",
-keywords="Pilze,Pilzbuch,Schwammerl,Botanik,Illustration,Hussey,Naturkunde,Herbarium,Lithografie,Kunst,alt",
+keywords="Pilz,Pilzbuch,Schwammerl,Botanik,Illustration,Hussey,Naturkunde,Natur,Herbarium,Kunst,Mykologie",
 description="""Mycologia bringt eines der schönsten Pilzbücher zurück, die je gedruckt wurden: Illustrations of British Mycology von Anna Maria Hussey, erschienen in London zwischen 1847 und 1855.
 
 Hussey und ihre Schwester Frances Reed zeichneten und kolorierten jede Tafel selbst, zu einer Zeit, in der man von Damen Rosen erwartete und keine Schwämme. Ihre Lithografien zeigen die Pilze so, wie sie sie in den Wäldern und Weiden von Kent fanden: mit Moos, Fäulnis, Bucheckern und gelegentlich einer Schnecke.
@@ -107,7 +107,7 @@ for loc, d in (("en-GB", GB), ("en-US", US), ("de-DE", DE)):
             flag = "OK " if n <= LIMITS[k] else "TOO LONG"
             ok &= n <= LIMITS[k]
             print(f"{loc:6} {k:17} {n:5}/{LIMITS[k]:<5} {flag}")
-for k, v in dict(copyright="2026 Matthias Eckardt", primary_category="BOOKS",
-                 secondary_category="EDUCATION").items():
+for k, v in dict(copyright="2026 Matthias Eckardt", primary_category="REFERENCE",
+                 secondary_category="BOOKS").items():
     open(os.path.join(ROOT, k + ".txt"), "w").write(v + "\n")
 print("ALL OK" if ok else "FIX LIMITS")

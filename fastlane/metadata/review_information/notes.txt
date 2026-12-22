@@ -18,7 +18,7 @@ No account, no login, no setup, no sample files. Open the app, dismiss the notic
 - Mrs Hussey: the story of the author and her sister.
 
 EXTERNAL SERVICES
-None. All plates and texts are bundled in the app. No networking, analytics, advertising, tracking or AI services. The only links open the source pages of the scans in Safari (Biodiversity Heritage Library, Artvee). Sharing uses the standard iOS share sheet.
+None. All plates and texts are bundled in the app. No networking, analytics, advertising, tracking or AI services. The only links open Safari or the App Store: the source pages of the scans (Biodiversity Heritage Library, Artvee), the developer's website, and the review page of this app. Sharing uses the standard iOS share sheet.
 
 REGIONS
 The app works the same in all regions. It is localised in English and German.
