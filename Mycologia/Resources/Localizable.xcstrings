@@ -111,6 +111,16 @@
         }
       }
     },
+    "Both series" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide Serien"
+          }
+        }
+      }
+    },
     "Both sisters" : {
       "localizations" : {
         "de" : {
@@ -557,6 +567,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teilen"
+          }
+        }
+      }
+    },
+    "Show %lld more from the other series" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld weitere aus der anderen Serie zeigen"
           }
         }
       }

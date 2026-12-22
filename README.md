@@ -14,7 +14,7 @@ sister Frances Reed: the First Series (1847, 90 plates) and the Second Series (1
   The herbarium label always shows the name lettered on the plate, the current Latin name,
   and the English and German names. "About this plate" adds a note, Hussey's own English
   name, who drew the plate, identification notes and, for some plates, a quotation from her text.
-- **Herbarium**: searchable grid (Latin, English, German, Hussey's names), filters by series,
+- **Herbarium**: grid that searches both series at once (Latin, English, German, Hussey's names), filters by series,
   by group, by sister and by field journal (bookmarks).
 - **Mrs Hussey**: biography, timeline, her own words, names given in her honour,
   and "portraits in their own hand" for Anna Maria Hussey and Frances Reed.
