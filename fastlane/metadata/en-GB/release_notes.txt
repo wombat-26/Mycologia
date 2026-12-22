@@ -1,0 +1,3 @@
+The herbarium now searches both volumes of the book at once. Results are grouped by series, 1847 and 1855, and you can still limit the view to one of them.
+
+On wide screens, the label beside a plate has more room for its text.

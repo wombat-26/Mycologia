@@ -5,7 +5,7 @@
 
 app_identifier "de.wombat26.Mycologia"
 platform "ios"
-app_version "1.0"
+app_version "1.0.1"
 
 languages ["en-GB", "en-US", "de-DE"]
 metadata_path "./fastlane/metadata"

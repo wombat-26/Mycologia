@@ -11,6 +11,8 @@ final class PlateStore {
 
     /// Shared selection used to hand a filter from the biography to the herbarium tab.
     var herbariumArtist: Artist? = nil
+    /// Series shown and searched in the herbarium: 0 for both, 1 or 2 for one of them.
+    var herbariumVolume: Int = ScreenshotHooks.volume ?? 0
     var selectedTab: AppTab = .folio
     /// Which series the folio shows: 1 or 2.
     var folioVolume: Int = 1

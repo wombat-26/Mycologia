@@ -57,6 +57,8 @@ DE = {
  "About this app": "Über diese App",
  "All groups": "Alle Gruppen",
  "Both sisters": "Beide Schwestern",
+ "Both series": "Beide Serien",
+ "Show %lld more from the other series": "%lld weitere aus der anderen Serie zeigen",
  "Field journal": "Feldbuch",
  "Poisonous": "Giftig",
  "Rendered from Hussey's name": "Nach Husseys Namen übertragen",

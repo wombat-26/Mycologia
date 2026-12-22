@@ -312,6 +312,7 @@ struct ArtistGalleryView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     store.herbariumArtist = artist
+                    store.herbariumVolume = 0   // the gallery shows both series, so the herbarium does too
                     store.selectedTab = .herbarium
                 } label: {
                     Label("Show in herbarium", systemImage: "square.grid.3x3")

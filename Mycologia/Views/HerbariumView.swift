@@ -8,10 +8,13 @@ struct HerbariumView: View {
     @State private var journalOnly = false
     @State private var sheet: SheetSelection?
     @State private var showAbout = false
-    /// First Series (1) or Second Series (2); the two are never mixed.
-    @State private var volume = ScreenshotHooks.volume ?? 1
 
-    private var filtered: [Plate] {
+    /// 0 for both series, otherwise only the First (1) or the Second Series (2).
+    private var volume: Int { store.herbariumVolume }
+    private var shownVolumes: [Int] { volume == 0 ? [1, 2] : [volume] }
+
+    /// Plates of one series that pass the search and every filter except the series itself.
+    private func matching(in volume: Int) -> [Plate] {
         store.plates(in: volume).filter { plate in
             (group == nil || plate.groupKind == group) &&
             (store.herbariumArtist == nil || plate.artistKind.includes(store.herbariumArtist!)) &&
@@ -20,31 +23,40 @@ struct HerbariumView: View {
         }
     }
 
+    /// Everything on show, First Series before Second, so the enlarged sheet leafs through both.
+    private var filtered: [Plate] { shownVolumes.flatMap { matching(in: $0) } }
+
+    /// Search hits hidden only because the other series is switched off.
+    private var hiddenHits: Int {
+        guard volume != 0, !query.trimmingCharacters(in: .whitespaces).isEmpty else { return 0 }
+        return matching(in: volume == 1 ? 2 : 1).count
+    }
+
     private let columns = [GridItem(.adaptive(minimum: 158, maximum: 240), spacing: 14)]
 
     var body: some View {
+        let filtered = filtered
+        let hiddenHits = hiddenHits
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     filterBar
+                    if hiddenHits > 0 { otherSeriesButton(hiddenHits) }
                     if filtered.isEmpty {
                         ContentUnavailableView("No specimens", systemImage: "leaf",
                                                description: Text("Try another name or remove a filter."))
                             .padding(.top, 60)
                     } else {
                         LazyVGrid(columns: columns, spacing: 18) {
-                            ForEach(filtered) { plate in
-                                Button {
-                                    sheet = SheetSelection(plates: filtered, index: filtered.firstIndex(of: plate) ?? 0)
-                                } label: {
-                                    SpecimenCard(plate: plate, favorite: store.isFavorite(plate))
-                                }
-                                .buttonStyle(.plain)
-                                .scrollTransition(.animated(.easeOut(duration: 0.3))) { content, phase in
-                                    content
-                                        .opacity(phase.isIdentity ? 1 : 0.4)
-                                        .scaleEffect(phase.isIdentity ? 1 : 0.94)
-                                        .rotation3DEffect(.degrees(phase.value * 6), axis: (x: 1, y: 0, z: 0))
+                            ForEach(shownVolumes, id: \.self) { series in
+                                let plates = filtered.filter { $0.volume == series }
+                                if !plates.isEmpty {
+                                    Section {
+                                        ForEach(plates) { plate in card(plate, in: filtered) }
+                                    } header: {
+                                        // Both series number their plates from I, so each gets its heading.
+                                        if volume == 0 { seriesHeader(series, count: plates.count) }
+                                    }
                                 }
                             }
                         }
@@ -69,18 +81,75 @@ struct HerbariumView: View {
         }
     }
 
+    private func card(_ plate: Plate, in plates: [Plate]) -> some View {
+        Button {
+            sheet = SheetSelection(plates: plates, index: plates.firstIndex(of: plate) ?? 0)
+        } label: {
+            SpecimenCard(plate: plate, favorite: store.isFavorite(plate))
+        }
+        .buttonStyle(.plain)
+        .scrollTransition(.animated(.easeOut(duration: 0.3))) { content, phase in
+            content
+                .opacity(phase.isIdentity ? 1 : 0.4)
+                .scaleEffect(phase.isIdentity ? 1 : 0.94)
+                .rotation3DEffect(.degrees(phase.value * 6), axis: (x: 1, y: 0, z: 0))
+        }
+    }
+
+    private func seriesHeader(_ series: Int, count: Int) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(series == 2 ? "Second Series · 1855" : "First Series · 1847")
+                .font(Theme.display(20))
+                .foregroundStyle(Theme.ink)
+            Spacer()
+            Text("\(count) plates")
+                .font(Theme.display(13))
+                .foregroundStyle(Theme.carmine)
+        }
+        .padding(.top, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityIdentifier("seriesHeader\(series)")
+    }
+
+    /// Offered when the search also finds plates in the series that is switched off.
+    private func otherSeriesButton(_ count: Int) -> some View {
+        Button { store.herbariumVolume = 0 } label: {
+            Label("Show \(count) more from the other series", systemImage: "books.vertical")
+                .font(Theme.display(14))
+                .foregroundStyle(Theme.carmine)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("otherSeries")
+    }
+
+    private var volumeTitle: String {
+        switch volume {
+        case 1: String(localized: "First Series · 1847")
+        case 2: String(localized: "Second Series · 1855")
+        default: String(localized: "Both series")
+        }
+    }
+
     private var filterBar: some View {
         @Bindable var store = store
         return ScrollView(.horizontal) {
             HStack(spacing: 8) {
                 Menu {
-                    Picker(selection: $volume) {
+                    Picker(selection: $store.herbariumVolume) {
+                        Text("Both series").tag(0)
                         Text("First Series · 1847").tag(1)
                         Text("Second Series · 1855").tag(2)
                     } label: { EmptyView() }
                 } label: {
-                    chip(volume == 2 ? String(localized: "Second Series · 1855") : String(localized: "First Series · 1847"),
-                         systemImage: "books.vertical", active: volume == 2)
+                    chip(volumeTitle, systemImage: "books.vertical", active: volume != 0)
+                }
+                .accessibilityIdentifier("seriesFilter")
+                .onChange(of: store.herbariumVolume) { _, new in
+                    // Berkeley signed only in the Second Series and is not offered for the First.
+                    if new == 1, store.herbariumArtist == .berkeley { store.herbariumArtist = nil }
                 }
 
                 Menu {
@@ -97,7 +166,7 @@ struct HerbariumView: View {
                     Button { store.herbariumArtist = nil } label: { Text("Both sisters") }
                     Button { store.herbariumArtist = .hussey } label: { Text(verbatim: "Anna Maria Hussey · A.M.H.") }
                     Button { store.herbariumArtist = .reed } label: { Text(verbatim: "Frances Reed · F.R.") }
-                    if volume == 2 {
+                    if volume != 1 {
                         Button { store.herbariumArtist = .berkeley } label: { Text(verbatim: "Miles Joseph Berkeley · M.J.B.") }
                     }
                 } label: {

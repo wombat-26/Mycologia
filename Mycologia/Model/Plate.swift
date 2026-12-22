@@ -61,13 +61,15 @@ struct Plate: Codable, Identifiable, Hashable, Sendable {
     var note: String { Lang.isGerman ? noteDE : noteEN }
     var identificationNote: String? { Lang.isGerman ? idDE : idEN }
 
+    /// True when every word of the query occurs in one of the names, in any order.
     func matches(_ query: String) -> Bool {
-        let q = query.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-        guard !q.isEmpty else { return true }
+        let words = query.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return true }
         let haystack = [plate, latin, en, de, hussey ?? "", roman, String(n)]
             .joined(separator: " ")
             .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-        return haystack.contains(q)
+        return words.allSatisfy { haystack.contains($0) }
     }
 }
 
