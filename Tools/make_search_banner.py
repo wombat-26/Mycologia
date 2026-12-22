@@ -106,15 +106,23 @@ def render(lang):
     while sf.getlength(sub) > W - 420: sf = font(sf.size - 2, 0)
     dr.text((W // 2, 610), sub, font=sf, fill=SOFT, anchor="mm")
 
-    duo, (dx, dy) = half_open_duo(os.path.join(d, "4-iphone-duo-1-inner-01-folio.png"), 560, 770, 2300, int(2250 * 2007 / 2853))
-    phone = air(os.path.join(d, "1-iphone-6.9-07-herbarium.png"), 640)
-    px, py = 2880, H - phone.height - 40
-    # shadows
-    sh = Image.new("L", (W // 4, H // 4), 0); ds = ImageDraw.Draw(sh)
-    ds.rounded_rectangle(((dx + 40) / 4, (dy + 120) / 4, (dx + duo.width) / 4, (dy + duo.height + 60) / 4), radius=30, fill=160)
-    ds.rounded_rectangle(((px - 40) / 4, (py + 80) / 4, (px + phone.width + 10) / 4, (py + phone.height + 50) / 4), radius=30, fill=170)
-    sh = sh.filter(ImageFilter.GaussianBlur(26)).resize((W, H), Image.BILINEAR)
-    img = Image.composite(Image.new("RGB", (W, H), (8, 5, 3)), img, sh.point(lambda v: int(v * 0.7)))
+    # half-open iPhone Duo as rendered by Xcode's Device Hub (Tools/devicehub/duo-half-<lang>.png)
+    duo = Image.open(os.path.join(ROOT, "Tools", "devicehub", f"duo-half-{lang}.png")).convert("RGBA")
+    # true to scale: the Duo's inner screen is about as wide as the Air's screen is tall
+    dw = 1960
+    duo = duo.resize((dw, round(duo.height * dw / duo.width)), Image.LANCZOS)
+    dx = 470
+    phone = air(os.path.join(d, "1-iphone-6.9-07-herbarium.png"), 800)
+    px, py = dx + dw - 50, H - phone.height - 40
+    dy = py + phone.height - duo.height - 30
+    # soft shadows from the device shapes, at quarter size
+    sh = Image.new("L", (W // 4, H // 4), 0)
+    sh.paste(duo.getchannel("A").resize((duo.width // 4, duo.height // 4)), ((dx + 30) // 4, (dy + 90) // 4))
+    ps = Image.new("L", (phone.width // 4, phone.height // 4), 0)
+    ImageDraw.Draw(ps).rounded_rectangle((0, 0, ps.width - 1, ps.height - 1), radius=30, fill=255)
+    sh.paste(ps, ((px - 30) // 4, (py + 70) // 4), ps)
+    sh = sh.filter(ImageFilter.GaussianBlur(24)).resize((W, H), Image.BILINEAR)
+    img = Image.composite(Image.new("RGB", (W, H), (8, 5, 3)), img, sh.point(lambda v: int(v * 0.6)))
     img = img.convert("RGBA")
     img.alpha_composite(duo, (dx, dy))
     img.alpha_composite(phone, (px, py))
