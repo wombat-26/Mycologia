@@ -18,8 +18,8 @@ GOLD = (233, 186, 96)
 CREAM = (246, 238, 222)
 
 TEXT = {
-    "de": ("Mycologia", "Pilztafeln 1847–1855", "140 handkolorierte Tafeln  ·  Anna Maria Hussey & Frances Reed", "TAFEL"),
-    "en": ("Mycologia", "Fungus plates 1847–1855", "140 hand-coloured plates  ·  Anna Maria Hussey & Frances Reed", "PLATE"),
+    "de": ("Mycologia", "Historische Pilze", "140 handkolorierte Tafeln, 1847–1855  ·  Anna Maria Hussey & Frances Reed", "TAFEL"),
+    "en": ("Mycologia", "Vintage Mushrooms", "140 hand-coloured plates, 1847–1855  ·  Anna Maria Hussey & Frances Reed", "PLATE"),
 }
 
 BASK = "/System/Library/Fonts/Supplemental/Baskerville.ttc"

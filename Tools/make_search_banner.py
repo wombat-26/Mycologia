@@ -15,9 +15,9 @@ BG, GLOW = (30, 21, 15), (96, 50, 28)
 GOLD, CREAM, SOFT = (233, 186, 96), (246, 238, 222), (214, 200, 178)
 
 TEXT = {
-    "de": ("Gemacht für iPhone Duo", "Husseys Pilztafeln. Neu entdeckt.",
+    "de": ("Gemacht für iPhone Duo", "Mycologia: Historische Pilze",
            "Alle 140 Tafeln von 1847 bis 1855 – mit lateinischen, deutschen und englischen Namen"),
-    "en": ("Made for iPhone Duo", "Hussey’s fungus plates. Rediscovered.",
+    "en": ("Made for iPhone Duo", "Mycologia: Vintage Mushrooms",
            "All 140 plates from 1847 to 1855 – with Latin, English and German names"),
 }
 
