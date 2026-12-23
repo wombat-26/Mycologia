@@ -51,7 +51,7 @@ US["description"] = (GB["description"]
 
 DE = dict(
 name="Mycologia: Historische Pilze",
-subtitle="Pilztafeln von 1847 bis 1855",
+subtitle="Husseys Pilztafeln 1847 – 1855",
 promotional_text="Alle 140 handkolorierten Tafeln aus Anna Maria Husseys Illustrations of British Mycology (1847–1855), mit heutigen lateinischen, deutschen und englischen Namen.",
 keywords="Pilz,Pilzbuch,Schwammerl,Botanik,Illustration,Hussey,Naturkunde,Natur,Herbarium,Kunst,Mykologie",
 description="""Mycologia bringt eines der schönsten Pilzbücher zurück, die je gedruckt wurden: Illustrations of British Mycology von Anna Maria Hussey, erschienen in London zwischen 1847 und 1855.
