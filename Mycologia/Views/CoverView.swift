@@ -7,9 +7,13 @@ struct CoverView: View {
     let onOpen: () -> Void
 
     @Environment(PlateStore.self) private var store
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     @State private var drift = false
     @State private var opening = false
     @State private var appeared = false
+    /// Where the lettering begins, as a share of the page height; the picture is dark from there on.
+    @State private var letteringTop: CGFloat = 0.62
 
     var body: some View {
         VStack(spacing: 0) {
@@ -21,12 +25,17 @@ struct CoverView: View {
                 lettering(titleSize: 32, subtitle: false)
             }
             .padding(.horizontal, 28)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                let page = proxy.bounds(of: .named("cover"))?.height ?? 0
+                return page > 0 ? proxy.frame(in: .named("cover")).minY / page : 0.62
+            } action: { letteringTop = min(max($0, 0.25), 0.7) }
 
             openButton
                 .padding(.top, 28)
                 .padding(.bottom, 20)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .coordinateSpace(.named("cover"))
         .opacity(appeared ? 1 : 0)
         .offset(y: appeared ? 0 : 24)
         .background { backdrop }
@@ -81,6 +90,15 @@ struct CoverView: View {
         }
         .buttonStyle(.glass)
         .tint(.white)
+        // The app is always light, but the title page is dark. Without dark glass here, "Reduce
+        // Transparency" turns the button solid white, and its white lettering disappears.
+        .environment(\.colorScheme, .dark)
+        .overlay {
+            // Solid dark glass hardly stands out from the dark page, so it gets an outline.
+            if reduceTransparency || contrast == .increased {
+                Capsule().strokeBorder(.white.opacity(0.6), lineWidth: 1).allowsHitTesting(false)
+            }
+        }
     }
 
     private var backdrop: some View {
@@ -99,8 +117,8 @@ struct CoverView: View {
                     .opacity(0.9)
             }
             LinearGradient(stops: [.init(color: .black.opacity(0.05), location: 0),
-                                   .init(color: .black.opacity(0.25), location: 0.4),
-                                   .init(color: .black.opacity(0.78), location: 0.68),
+                                   .init(color: .black.opacity(0.25), location: letteringTop - 0.2),
+                                   .init(color: .black.opacity(0.74), location: letteringTop + 0.02),
                                    .init(color: .black.opacity(0.92), location: 1)],
                            startPoint: .top, endPoint: .bottom)
             SporeField(count: 80)

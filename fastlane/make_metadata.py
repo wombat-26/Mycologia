@@ -88,13 +88,9 @@ Mycologia zeigt ein Buch aus den 1840er-Jahren. Manche Pilze, die damals als ess
 COMMON = dict(support_url=REPO + "/issues", marketing_url=REPO,
               privacy_url=REPO + "/blob/main/PRIVACY.md")
 # "What's New" for the version named in the Deliverfile.
-EN_NEWS = """The herbarium now searches both volumes of the book at once. Results are grouped by series, 1847 and 1855, and you can still limit the view to one of them.
-
-On wide screens, the label beside a plate has more room for its text."""
+EN_NEWS = """The button on the title page is now easy to read with Reduce Transparency or Increase Contrast switched on, and so is the lettering on smaller iPhones."""
 GB["release_notes"] = US["release_notes"] = EN_NEWS
-DE["release_notes"] = """Das Herbarium durchsucht jetzt beide Bände des Buches zugleich. Die Treffer sind nach Serie geordnet, 1847 und 1855, und lassen sich weiterhin auf eine davon beschränken.
-
-Auf breiten Bildschirmen hat das Etikett neben der Tafel mehr Platz für seinen Text."""
+DE["release_notes"] = """Der Knopf auf der Titelseite ist jetzt auch mit „Transparenz reduzieren“ und „Kontrast erhöhen“ gut lesbar, ebenso die Schrift auf kleineren iPhones."""
 LIMITS = dict(name=30, subtitle=30, promotional_text=170, keywords=100, description=4000, release_notes=4000)
 
 ok = True
